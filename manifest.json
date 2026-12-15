@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "X 浏览量助手",
+  "version": "1.0.0",
+  "description": "在 X 的首页、主页、搜索和列表里显示每条帖子的浏览量。只读取页面里已有的数据，不额外请求。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "X 浏览量助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
